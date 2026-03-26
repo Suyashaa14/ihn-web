@@ -1,0 +1,884 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>IHN Continuum Care Residence | Kathmandu, Nepal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<style>
+:root {
+  --blue-950: #07142d;
+  --blue-900: #0c1f44;
+  --blue-800: #12306a;
+  --blue-700: #1d4b9b;
+  --blue-600: #2a66c6;
+  --blue-100: #deebff;
+  --blue-50: #f1f6ff;
+  --gold-600: #c6922e;
+  --gold-500: #ddb14c;
+  --white: #ffffff;
+  --ink: #112142;
+  --ink-soft: #4a5d87;
+  --line: rgba(29, 75, 155, 0.16);
+  --surface: #f8fbff;
+  --shadow: 0 20px 54px rgba(8, 24, 56, 0.12);
+  --radius: 18px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: "Manrope", sans-serif;
+  color: var(--ink);
+  background: var(--white);
+  overflow-x: hidden;
+}
+
+h1, h2, h3, .serif { font-family: "Libre Baskerville", serif; }
+img { max-width: 100%; display: block; }
+.container { width: min(1180px, calc(100% - 40px)); margin: 0 auto; }
+
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 30;
+  height: 82px;
+  display: flex;
+  align-items: center;
+  background: rgba(7, 20, 45, 0.82);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.header-inner {
+  width: min(1180px, calc(100% - 40px));
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand-mark {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  color: var(--white);
+  background: linear-gradient(145deg, var(--blue-700), var(--blue-600));
+  border: 1px solid rgba(255, 255, 255, 0.24);
+}
+
+.brand h1 {
+  font-size: 20px;
+  letter-spacing: 0.3px;
+  color: var(--white);
+}
+
+.brand p {
+  font-size: 10px;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.56);
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.nav a {
+  text-decoration: none;
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 13px;
+  padding: 9px 12px;
+  border-radius: 10px;
+  transition: 0.2s;
+}
+
+.nav a:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--white);
+}
+
+.btn {
+  border: none;
+  border-radius: 12px;
+  padding: 12px 20px;
+  font-weight: 700;
+  font-size: 14px;
+  cursor: pointer;
+  font-family: inherit;
+  transition: 0.25s;
+}
+
+.btn-gold {
+  color: #1b2340;
+  background: linear-gradient(135deg, var(--gold-600), var(--gold-500));
+  box-shadow: 0 10px 24px rgba(198, 146, 46, 0.34);
+}
+
+.btn-gold:hover { transform: translateY(-2px); }
+
+.btn-outline {
+  color: var(--white);
+  border: 1.5px solid rgba(255, 255, 255, 0.38);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.mobile-toggle {
+  display: none;
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: var(--white);
+  background: transparent;
+}
+
+.mobile-nav {
+  display: none;
+  position: fixed;
+  top: 82px;
+  left: 0;
+  right: 0;
+  background: #0a1e43;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  z-index: 29;
+}
+
+.mobile-nav a {
+  display: block;
+  color: rgba(255, 255, 255, 0.86);
+  text-decoration: none;
+  padding: 14px 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  font-size: 14px;
+}
+
+.hero {
+  margin-top: 82px;
+  min-height: 760px;
+  display: grid;
+  align-items: center;
+  position: relative;
+  background:
+    radial-gradient(circle at 85% 20%, rgba(42, 102, 198, 0.5), transparent 45%),
+    radial-gradient(circle at 8% 80%, rgba(198, 146, 46, 0.22), transparent 36%),
+    linear-gradient(160deg, var(--blue-950) 0%, var(--blue-900) 55%, var(--blue-800) 100%);
+  overflow: hidden;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+.hero-inner {
+  position: relative;
+  z-index: 1;
+  width: min(1180px, calc(100% - 40px));
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 54px;
+  align-items: center;
+  padding: 78px 0 120px;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid rgba(221, 177, 76, 0.4);
+  background: rgba(221, 177, 76, 0.14);
+  color: #f4d898;
+  border-radius: 999px;
+  padding: 7px 14px;
+  font-size: 11px;
+  letter-spacing: 1.9px;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+}
+
+.hero h2 {
+  color: var(--white);
+  font-size: clamp(40px, 6vw, 66px);
+  line-height: 1.08;
+  letter-spacing: -0.6px;
+  margin-bottom: 22px;
+}
+
+.hero h2 em {
+  color: #f1cc7a;
+  font-style: italic;
+  font-weight: 400;
+}
+
+.hero p {
+  color: rgba(255, 255, 255, 0.76);
+  line-height: 1.86;
+  font-size: 16px;
+  max-width: 560px;
+  margin-bottom: 34px;
+}
+
+.hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+
+.hero-card {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 24px;
+  padding: 26px;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 24px 46px rgba(0, 0, 0, 0.24);
+}
+
+.hero-card h3 {
+  color: #fff;
+  font-size: 22px;
+  margin-bottom: 8px;
+}
+
+.hero-card p {
+  font-size: 14px;
+  margin-bottom: 14px;
+  color: rgba(255, 255, 255, 0.74);
+}
+
+.hero-metrics {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.metric {
+  border-radius: 14px;
+  padding: 14px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.metric b {
+  display: block;
+  color: #f6d483;
+  font-size: 25px;
+  line-height: 1;
+  margin-bottom: 4px;
+  font-family: "Libre Baskerville", serif;
+}
+
+.metric span {
+  color: rgba(255, 255, 255, 0.76);
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.dhaka {
+  height: 10px;
+  background: repeating-linear-gradient(
+    90deg,
+    #1d4b9b 0, #1d4b9b 10px,
+    #c6922e 10px, #c6922e 12px,
+    #1d4b9b 12px, #1d4b9b 22px,
+    #b91c1c 22px, #b91c1c 24px,
+    #1d4b9b 24px, #1d4b9b 34px,
+    #c6922e 34px, #c6922e 36px
+  );
+}
+
+.section { padding: 86px 0; }
+.section.surface { background: var(--surface); }
+
+.section-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  align-items: end;
+  margin-bottom: 36px;
+}
+
+.kicker {
+  color: var(--blue-700);
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  font-weight: 800;
+  margin-bottom: 10px;
+}
+
+.section h3 {
+  font-size: clamp(30px, 4vw, 44px);
+  line-height: 1.15;
+  color: var(--ink);
+}
+
+.section h3 em {
+  color: var(--blue-700);
+  font-style: italic;
+  font-weight: 400;
+}
+
+.lead {
+  max-width: 620px;
+  color: var(--ink-soft);
+  line-height: 1.82;
+  font-size: 15px;
+}
+
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.card {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 26px;
+  box-shadow: 0 12px 30px rgba(8, 24, 56, 0.04);
+  transition: 0.25s;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow);
+  border-color: rgba(42, 102, 198, 0.32);
+}
+
+.icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  font-size: 20px;
+  margin-bottom: 16px;
+  background: linear-gradient(145deg, var(--blue-100), #eff5ff);
+}
+
+.card h4 {
+  font-size: 18px;
+  margin-bottom: 8px;
+  color: var(--ink);
+}
+
+.card p {
+  color: var(--ink-soft);
+  line-height: 1.72;
+  font-size: 14px;
+}
+
+.cards-5 {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 12px;
+}
+
+.care-card {
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  padding: 22px 16px;
+  background: white;
+  position: relative;
+  overflow: hidden;
+  transition: 0.25s;
+}
+
+.care-card::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--blue-600), var(--gold-600));
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: 0.25s;
+}
+
+.care-card:hover::after { transform: scaleX(1); }
+.care-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+
+.care-card strong {
+  display: block;
+  font-size: 15px;
+  margin-bottom: 8px;
+}
+
+.care-card span { color: var(--ink-soft); font-size: 13px; line-height: 1.6; }
+
+.timeline {
+  margin-top: 40px;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 10px;
+}
+
+.step {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: #fff;
+  padding: 18px 14px;
+  text-align: center;
+}
+
+.step b {
+  font-family: "Libre Baskerville", serif;
+  font-size: 28px;
+  color: rgba(17, 33, 66, 0.22);
+  display: block;
+}
+
+.step h5 { font-size: 14px; margin: 2px 0 6px; }
+.step p { color: var(--ink-soft); font-size: 12px; line-height: 1.5; }
+
+.band {
+  background: linear-gradient(140deg, #0a1f44, #12306a);
+  color: white;
+  border-radius: 28px;
+  padding: 40px;
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 24px;
+  align-items: center;
+}
+
+.band h3 { color: white; margin-bottom: 12px; }
+.band p { color: rgba(255, 255, 255, 0.76); line-height: 1.8; }
+
+.testimonial {
+  margin-top: 24px;
+  border: 1px solid var(--line);
+  background: #fff;
+  border-radius: var(--radius);
+  padding: 30px;
+}
+
+.quote {
+  font-family: "Libre Baskerville", serif;
+  font-size: 22px;
+  line-height: 1.65;
+  color: var(--ink);
+  margin-bottom: 14px;
+}
+
+.person { color: var(--blue-700); font-weight: 800; }
+.role { font-size: 13px; color: var(--ink-soft); }
+
+.dots { display: flex; gap: 8px; margin-top: 14px; }
+.dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 999px;
+  background: #aac3ef;
+  border: 0;
+  cursor: pointer;
+}
+
+.dot.active { width: 26px; border-radius: 999px; background: var(--blue-700); }
+
+.contact-wrap {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.panel {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 26px;
+  background: #fff;
+}
+
+.field { margin-bottom: 13px; }
+.field label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 12px;
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.field input, .field textarea, .field select {
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 11px 12px;
+  font-family: inherit;
+  font-size: 14px;
+}
+
+.field textarea { min-height: 105px; resize: vertical; }
+
+.footer {
+  margin-top: 84px;
+  background: var(--blue-950);
+  color: rgba(255, 255, 255, 0.7);
+  padding: 56px 0 26px;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.7fr 1fr 1.1fr;
+  gap: 26px;
+  margin-bottom: 26px;
+}
+
+.footer h4 {
+  font-size: 11px;
+  letter-spacing: 1.9px;
+  text-transform: uppercase;
+  color: #f0d291;
+  margin-bottom: 12px;
+  font-family: Manrope, sans-serif;
+}
+
+.footer a { color: rgba(255, 255, 255, 0.72); text-decoration: none; display: block; margin-bottom: 8px; }
+.footer a:hover { color: white; }
+
+.footer-bottom {
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  padding-top: 15px;
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.5);
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.reveal { opacity: 0; transform: translateY(16px); transition: 0.5s ease; }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+@media (max-width: 1080px) {
+  .hero-inner, .contact-wrap, .band { grid-template-columns: 1fr; }
+  .cards-5 { grid-template-columns: repeat(3, 1fr); }
+  .timeline { grid-template-columns: repeat(3, 1fr); }
+  .grid-3 { grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 760px) {
+  .header-inner { width: calc(100% - 24px); }
+  .nav, .header .btn-gold { display: none; }
+  .mobile-toggle { display: inline-grid; place-items: center; }
+  .mobile-nav.open { display: block; }
+
+  .container { width: calc(100% - 24px); }
+  .hero { min-height: auto; }
+  .hero-inner { padding: 52px 0 70px; gap: 24px; }
+  .hero h2 { font-size: 38px; }
+
+  .section { padding: 62px 0; }
+  .section-head { display: block; }
+
+  .grid-3, .cards-5, .timeline, .contact-wrap, .footer-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .band { padding: 28px; }
+  .footer-bottom { flex-direction: column; }
+}
+</style>
+</head>
+<body>
+<header class="header">
+  <div class="header-inner">
+    <div class="brand">
+      <div class="brand-mark">IHN</div>
+      <div>
+        <h1>IHN</h1>
+        <p>Continuum Care Residence</p>
+      </div>
+    </div>
+
+    <nav class="nav">
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#model">Care Model</a>
+      <a href="#facility">Facilities</a>
+      <a href="#contact">Contact</a>
+    </nav>
+
+    <button class="btn btn-gold" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Book A Visit</button>
+    <button id="menuBtn" class="mobile-toggle">?</button>
+  </div>
+</header>
+
+<div id="mobileNav" class="mobile-nav">
+  <a href="#about">About</a>
+  <a href="#services">Services</a>
+  <a href="#model">Care Model</a>
+  <a href="#facility">Facilities</a>
+  <a href="#contact">Contact</a>
+</div>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div class="reveal">
+      <div class="eyebrow">Nepal's Advanced Elder Care Residence</div>
+      <h2>Modern clinical care with the warmth of <em>home</em>.</h2>
+      <p>
+        IHN delivers Nepal's most complete senior-care continuum, from independent living to high-dependency nursing and palliative support, in one connected campus in Kathmandu.
+      </p>
+      <div class="hero-actions">
+        <button class="btn btn-gold" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Schedule Consultation</button>
+        <button class="btn btn-outline" onclick="document.getElementById('services').scrollIntoView({behavior:'smooth'})">Explore Services</button>
+      </div>
+    </div>
+
+    <div class="hero-card reveal">
+      <h3>Care That Evolves With You</h3>
+      <p>No forced relocation when health needs change. Care plans adapt, families stay informed, and dignity stays central.</p>
+      <div class="hero-metrics">
+        <div class="metric"><b>24/7</b><span>Clinical coverage and emergency response</span></div>
+        <div class="metric"><b>5</b><span>Integrated levels of care under one roof</span></div>
+        <div class="metric"><b>96%</b><span>Family trust and satisfaction benchmark</span></div>
+        <div class="metric"><b>15+</b><span>Years of senior-care expertise in Nepal</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="dhaka"></div>
+
+<section id="about" class="section surface">
+  <div class="container">
+    <div class="section-head reveal">
+      <div>
+        <p class="kicker">About IHN</p>
+        <h3>Built for <em>dignity</em>, designed for continuity.</h3>
+      </div>
+      <p class="lead">IHN was created to solve a core gap in Nepal's elder-care landscape: fragmented service. We combine medical rigor, rehabilitation, emotional wellbeing, and cultural familiarity in one coordinated residence.</p>
+    </div>
+
+    <div class="grid-3">
+      <article class="card reveal">
+        <div class="icon">01</div>
+        <h4>Person-Centered Plans</h4>
+        <p>Each resident has a multidisciplinary care plan reviewed regularly by physicians, nurses, therapists, and family.</p>
+      </article>
+      <article class="card reveal">
+        <div class="icon">02</div>
+        <h4>Clinical + Human Balance</h4>
+        <p>Hospital-grade protocols are delivered in a calm, home-like setting that supports emotional and social wellbeing.</p>
+      </article>
+      <article class="card reveal">
+        <div class="icon">03</div>
+        <h4>Nepal-Relevant Care</h4>
+        <p>Programs reflect local language, cuisine, family involvement, and community values rather than imported templates.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="services" class="section">
+  <div class="container">
+    <div class="section-head reveal">
+      <div>
+        <p class="kicker">Care Services</p>
+        <h3>Five-level care <em>continuum</em>.</h3>
+      </div>
+      <p class="lead">Residents transition smoothly across levels of support without changing facilities, teams, or trusted routines.</p>
+    </div>
+
+    <div class="cards-5">
+      <article class="care-card reveal"><strong>Independent Living</strong><span>Autonomy-focused lifestyle with preventive wellness and optional support.</span></article>
+      <article class="care-card reveal"><strong>Assisted Living</strong><span>Structured support for daily activities, medication, and mobility confidence.</span></article>
+      <article class="care-card reveal"><strong>Memory Care</strong><span>Secure dementia-sensitive environment with cognitive engagement pathways.</span></article>
+      <article class="care-card reveal"><strong>Skilled Nursing</strong><span>24/7 clinical oversight for complex medical needs and post-acute recovery.</span></article>
+      <article class="care-card reveal"><strong>Palliative Care</strong><span>Comfort, symptom management, and family-centered guidance with dignity.</span></article>
+    </div>
+  </div>
+</section>
+
+<section id="model" class="section surface">
+  <div class="container">
+    <div class="section-head reveal">
+      <div>
+        <p class="kicker">The IHN Model</p>
+        <h3>One campus. One team. <em>Every stage.</em></h3>
+      </div>
+      <p class="lead">Our model reduces transition stress by preserving relationships, routines, and care records as needs evolve.</p>
+    </div>
+
+    <div class="timeline">
+      <article class="step reveal"><b>01</b><h5>Independent</h5><p>Community-first lifestyle and preventive care.</p></article>
+      <article class="step reveal"><b>02</b><h5>Assisted</h5><p>Support for ADLs and medication management.</p></article>
+      <article class="step reveal"><b>03</b><h5>Memory</h5><p>Cognitive-focused secure daily structure.</p></article>
+      <article class="step reveal"><b>04</b><h5>Nursing</h5><p>High-dependency monitoring and interventions.</p></article>
+      <article class="step reveal"><b>05</b><h5>Palliative</h5><p>Comfort and family support at every step.</p></article>
+    </div>
+  </div>
+</section>
+
+<section id="facility" class="section">
+  <div class="container">
+    <div class="band reveal">
+      <div>
+        <p class="kicker" style="color:#f0d291">Facilities</p>
+        <h3>Spaces engineered for healing and calm.</h3>
+        <p>From physiotherapy suites and nurse-call smart systems to sensory gardens and quiet reflection zones, every area supports recovery and quality of life.</p>
+      </div>
+      <div class="hero-metrics">
+        <div class="metric"><b>1:1</b><span>Personalized therapy sessions</span></div>
+        <div class="metric"><b>Smart</b><span>Nurse-call and monitoring integration</span></div>
+        <div class="metric"><b>Safe</b><span>Mobility-friendly and barrier-free design</span></div>
+        <div class="metric"><b>Calm</b><span>Low-noise, low-stress environment planning</span></div>
+      </div>
+    </div>
+
+    <div class="testimonial reveal">
+      <p class="quote" id="quoteText">"IHN gave our family confidence again. The clinical quality is excellent, but what stands out most is how personal the care feels."</p>
+      <div class="person" id="quoteName">Aarati Karki</div>
+      <div class="role" id="quoteRole">Daughter of Resident, Kathmandu</div>
+      <div class="dots">
+        <button class="dot active" data-i="0"></button>
+        <button class="dot" data-i="1"></button>
+        <button class="dot" data-i="2"></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="section surface">
+  <div class="container">
+    <div class="section-head reveal">
+      <div>
+        <p class="kicker">Contact</p>
+        <h3>Let us guide your next <em>care decision</em>.</h3>
+      </div>
+      <p class="lead">Schedule a private walkthrough, clinical consultation, or family care planning call with our team.</p>
+    </div>
+
+    <div class="contact-wrap">
+      <div class="panel reveal">
+        <div class="field"><label>Full Name</label><input type="text" placeholder="Enter full name" /></div>
+        <div class="field"><label>Email</label><input type="email" placeholder="name@example.com" /></div>
+        <div class="field"><label>Phone</label><input type="tel" placeholder="+977 ..." /></div>
+        <div class="field"><label>Care Requirement</label><select><option>Select one</option><option>Independent / Assisted</option><option>Memory Care</option><option>Skilled Nursing</option><option>Palliative Care</option></select></div>
+        <div class="field"><label>Message</label><textarea placeholder="Tell us briefly about your care needs"></textarea></div>
+        <button class="btn btn-gold" style="width:100%">Request Consultation</button>
+      </div>
+
+      <div class="panel reveal">
+        <h4 class="serif" style="font-size:27px;color:var(--ink);margin-bottom:10px">Visit IHN Kathmandu</h4>
+        <p style="color:var(--ink-soft);line-height:1.8;margin-bottom:18px">Our admissions and clinical team is available for guided tours and family meetings throughout the week.</p>
+        <div style="display:grid;gap:10px;color:var(--ink-soft)">
+          <p><strong style="color:var(--ink)">Address:</strong> Bansbari, Kathmandu Metropolitan, Nepal</p>
+          <p><strong style="color:var(--ink)">Phone:</strong> +977 1-XXXXXXX</p>
+          <p><strong style="color:var(--ink)">Emergency:</strong> 24/7 response line</p>
+          <p><strong style="color:var(--ink)">Email:</strong> care@ihn.com.np</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <h2 class="serif" style="color:#fff;font-size:28px;margin-bottom:8px">IHN</h2>
+        <p style="line-height:1.8">Nepal's integrated continuum care residence, advancing elder-care quality through clinical excellence and human-centered living.</p>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <a href="#about">About IHN</a>
+        <a href="#services">Care Services</a>
+        <a href="#model">Care Model</a>
+        <a href="#facility">Facilities</a>
+      </div>
+      <div>
+        <h4>Accreditations</h4>
+        <p>Nepal Medical Council aligned</p>
+        <p>International care protocols</p>
+        <p>Continuous quality audits</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 IHN Continuum Care Residence. All rights reserved.</span>
+      <span>Designed for dignity, built for continuity.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+const menuBtn = document.getElementById("menuBtn");
+const mobileNav = document.getElementById("mobileNav");
+
+menuBtn.addEventListener("click", () => {
+  mobileNav.classList.toggle("open");
+});
+
+mobileNav.querySelectorAll("a").forEach((a) => {
+  a.addEventListener("click", () => mobileNav.classList.remove("open"));
+});
+
+const testimonials = [
+  {
+    q: '"IHN gave our family confidence again. The clinical quality is excellent, but what stands out most is how personal the care feels."',
+    n: "Aarati Karki",
+    r: "Daughter of Resident, Kathmandu"
+  },
+  {
+    q: '"The transition from assisted living to nursing support was seamless. My father never felt displaced, and neither did we."',
+    n: "Sushil Adhikari",
+    r: "Family Member, Lalitpur"
+  },
+  {
+    q: '"This is the first care residence in Nepal where I saw both medical rigor and emotional dignity handled equally well."',
+    n: "Dr. Neha Singh",
+    r: "Consulting Physician"
+  }
+];
+
+let ti = 0;
+const qEl = document.getElementById("quoteText");
+const nEl = document.getElementById("quoteName");
+const rEl = document.getElementById("quoteRole");
+const dots = Array.from(document.querySelectorAll(".dot"));
+
+function showTestimonial(i) {
+  ti = i;
+  qEl.textContent = testimonials[i].q;
+  nEl.textContent = testimonials[i].n;
+  rEl.textContent = testimonials[i].r;
+  dots.forEach((d, idx) => d.classList.toggle("active", idx === i));
+}
+
+dots.forEach((d) => {
+  d.addEventListener("click", () => showTestimonial(Number(d.dataset.i)));
+});
+
+setInterval(() => showTestimonial((ti + 1) % testimonials.length), 5500);
+
+const io = new IntersectionObserver((entries) => {
+  entries.forEach((e) => {
+    if (e.isIntersecting) e.target.classList.add("visible");
+  });
+}, { threshold: 0.1 });
+
+Array.from(document.querySelectorAll(".reveal")).forEach((el) => io.observe(el));
+</script>
+</body>
+</html>
